@@ -62,7 +62,10 @@ export class MessagingService implements OnApplicationShutdown, OnModuleInit {
       .catch(() => this.jsm.streams.update(EVENTS_STREAM.name, EVENTS_STREAM));
   }
 
-  /** Stored in the stream until every consumer has acknowledged it */
+  /**
+   * Kept in the stream for a week, acknowledged or not: each durable consumer
+   * reads it at its own pace
+   */
   async publish<S extends Subject>(
     subject: S,
     data: MessageMap[S],
