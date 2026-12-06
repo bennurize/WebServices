@@ -4,7 +4,7 @@ x-app: &app
   restart: unless-stopped
 
 services:
-  # --- Databases: one per service, no other service connects to it ---
+  # --- Databases: one per service that stores data, no other service connects to it ---
 
   user-db:
     image: mongo:8
@@ -21,7 +21,31 @@ services:
       - recipe-db:/data/db
       - ./apps/recipe/fixtures:/docker-entrypoint-initdb.d:ro
 
+  # --- Messaging ---
+
+  redis:
+    image: redis:8-alpine
+    # BullMQ jobs: never evicted, and kept on disk across restarts
+    command: [redis-server, --maxmemory-policy, noeviction, --appendonly, 'yes']
+    ports: ['6379:6379']
+    volumes:
+      - redis-data:/data
+
+  nats:
+    image: nats:2.12-alpine
+    command: [--jetstream, --store_dir, /data, --http_port, '8222']
+    ports: ['4222:4222', '8222:8222']
+    volumes:
+      - nats-data:/data
+
   # --- Apps ---
+
+  fake-llm-api:
+    <<: *app
+    build: { context: ., target: service, args: { APP: fake-llm-api } }
+    environment:
+      FAKE_FAILURE_RATE: ${FAKE_FAILURE_RATE:-0}
+    ports: ['4010:4010']
 
   gateway:
     <<: *app
@@ -46,7 +70,27 @@ services:
     build: { context: ., target: service, args: { APP: recipe } }
     environment:
       RECIPE_DB_URL: mongodb://recipe-db:27017
-    depends_on: [recipe-db]
+      NATS_URL: nats://nats:4222
+    depends_on: [recipe-db, nats]
+
+  enricher:
+    <<: *app
+    build: { context: ., target: service, args: { APP: enricher } }
+    environment:
+      NATS_URL: nats://nats:4222
+      REDIS_URL: redis://redis:6379
+    depends_on: [nats, redis]
+
+  job-runner:
+    <<: *app
+    build: { context: ., target: service, args: { APP: job-runner } }
+    environment:
+      LLM_API_KEY: ${LLM_API_KEY:-fake}
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://fake-llm-api:4010/v1}
+      LLM_MODEL: ${LLM_MODEL:-fake-chef}
+      NATS_URL: nats://nats:4222
+      REDIS_URL: redis://redis:6379
+    depends_on: [nats, redis, fake-llm-api]
 
   front:
     <<: *app
@@ -57,3 +101,5 @@ services:
 volumes:
   user-db:
   recipe-db:
+  redis-data:
+  nats-data:

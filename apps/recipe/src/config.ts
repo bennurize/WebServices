@@ -9,4 +9,5 @@ export const config = {
     'RECIPE_DB_URL',
     `mongodb://localhost:${env('RECIPE_DB_PORT', '27019')}`,
   ),
+  natsUrl: env('NATS_URL', 'nats://localhost:4222'),
 };
