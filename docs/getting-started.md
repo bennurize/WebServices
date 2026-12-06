@@ -1,6 +1,6 @@
 # Démarrage
 
-Prérequis : Node 26 (`nvm use` ou `fnm use` lit `.nvmrc`), pnpm 11, Docker.
+Prérequis : Node 24 ou plus, 26 recommandé (`nvm use` ou `fnm use` lit `.nvmrc`), pnpm 11, Docker.
 
 ## Mode développement
 
