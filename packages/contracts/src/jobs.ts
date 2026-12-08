@@ -23,7 +23,7 @@ export type LlmReply =
   | { correlationId: string; reason: string; status: 'failed' }
   | { correlationId: string; status: 'done'; text: string };
 
-/** The subjects declared with an `LlmReply` message, in events.ts */
+/** The subjects declared with an `LlmReply` message, in events.ts: none yet */
 export type LlmReplySubject = {
   [S in Subject]: MessageMap[S] extends LlmReply ? S : never;
 }[Subject];
