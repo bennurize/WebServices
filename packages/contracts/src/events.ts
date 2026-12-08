@@ -1,20 +1,10 @@
 // Events exchanged through NATS JetStream: something happened, every
 // interested service hears about it. Work to do goes through BullMQ (jobs.ts).
+// Each service declares here the events it publishes: filled during the TP.
 
-export const Subjects = {
-  RecipeCreated: 'recipe.created',
-} as const;
+export const Subjects = {} as const;
 
-/** Carries the recipe content: the enricher needs nothing else for its prompt */
-export interface RecipeCreated {
-  ingredients: string[];
-  recipeId: string;
-  steps: string[];
-  title: string;
-}
-
-export interface MessageMap {
-  [Subjects.RecipeCreated]: RecipeCreated;
-}
+// eslint-disable-next-line @typescript-eslint/no-empty-object-type -- empty until the TP
+export interface MessageMap {}
 
 export type Subject = keyof MessageMap;

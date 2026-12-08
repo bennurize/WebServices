@@ -22,7 +22,7 @@ pnpm dev      # les apps en mode watch, le front sur http://localhost:5173
 | `apps/enricher`                        | une app Nest connectée à NATS et à la file `llm`, avec `buildPrompt` et l'adresse gRPC du recipe service, sans aucun service |
 | `apps/job-runner`                      | une app Nest connectée à la file `llm`, avec un client LLM, sans aucun processor                                             |
 | `apps/fake-llm-api`                    | un faux fournisseur LLM, compatible OpenAI                                                                                   |
-| `packages/contracts`                   | les contrats gRPC, les événements (`events.ts`) et le job `llm` (`jobs.ts`)                                                  |
+| `packages/contracts`                   | les contrats gRPC, `events.ts` vide (chaque service y déclare ce qu'il publie) et le contrat du job `llm` (`jobs.ts`)        |
 | `packages/messaging`                   | publier et consommer des événements NATS JetStream                                                                           |
 | `packages/config`                      | la lecture des variables d'environnement, l'adresse de Redis                                                                 |
 | `packages/eslint`, `packages/tsconfig` | les configurations partagées : ESLint, TypeScript strict                                                                     |

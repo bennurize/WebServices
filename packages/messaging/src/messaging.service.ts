@@ -81,7 +81,8 @@ export class MessagingService implements OnApplicationShutdown, OnModuleInit {
     subject: S,
     handler: Handler<S>,
   ): Promise<void> {
-    const durable = `${this.options.service}-${subject.replaceAll('.', '-')}`;
+    const name: string = subject;
+    const durable = `${this.options.service}-${name.replaceAll('.', '-')}`;
     const config = {
       ack_policy: AckPolicy.Explicit,
       deliver_policy: DeliverPolicy.All,
@@ -97,13 +98,12 @@ export class MessagingService implements OnApplicationShutdown, OnModuleInit {
     const consumer = await this.js.consumers.get(EVENTS_STREAM.name, durable);
     // One message at a time: a buffered message could see its ack delay run out
     const messages = await consumer.consume({ max_messages: 1 });
-    void this.loop(messages, subject, handler);
-    this.logger.log(`Consuming ${subject} as ${durable}`);
+    void this.loop(messages, handler);
+    this.logger.log(`Consuming ${name} as ${durable}`);
   }
 
   private async loop<S extends Subject>(
     messages: ConsumerMessages,
-    subject: S,
     handler: Handler<S>,
   ) {
     for await (const message of messages) {
@@ -112,7 +112,7 @@ export class MessagingService implements OnApplicationShutdown, OnModuleInit {
         message.ack();
       } catch (error) {
         const reason = error instanceof Error ? error.message : String(error);
-        this.logger.warn(`${subject}: ${reason}, redelivered later`);
+        this.logger.warn(`${message.subject}: ${reason}, redelivered later`);
         message.nak(REDELIVERY_DELAY_MS);
       }
     }
