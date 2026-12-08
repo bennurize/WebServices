@@ -13,19 +13,19 @@ pnpm dev      # les apps en mode watch, le front sur http://localhost:5173
 
 ## Ce qui est fourni
 
-| Où                                     | Quoi                                                                                     |
-| -------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `apps/front`                           | le front React, complet : il ne parle qu'à la gateway                                    |
-| `apps/gateway`                         | la gateway des TP 1 et 2 : authentification, ressource `/recipes`                        |
-| `apps/user`                            | le user service du TP 1, en gRPC                                                         |
-| `apps/recipe`                          | le recipe service du TP 2, en gRPC, avec l'adresse de NATS dans sa config                |
-| `apps/enricher`                        | une app Nest connectée à NATS et à la file `llm`, avec `buildPrompt`, sans aucun service |
-| `apps/job-runner`                      | une app Nest connectée à la file `llm`, avec un client LLM, sans aucun processor         |
-| `apps/fake-llm-api`                    | un faux fournisseur LLM, compatible OpenAI                                               |
-| `packages/contracts`                   | les contrats gRPC, les événements (`events.ts`) et le job `llm` (`jobs.ts`)              |
-| `packages/messaging`                   | publier et consommer des événements NATS JetStream                                       |
-| `packages/config`                      | la lecture des variables d'environnement, l'adresse de Redis                             |
-| `packages/eslint`, `packages/tsconfig` | les configurations partagées : ESLint, TypeScript strict                                 |
+| Où                                     | Quoi                                                                                                                         |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `apps/front`                           | le front React, complet : il ne parle qu'à la gateway                                                                        |
+| `apps/gateway`                         | la gateway des TP 1 et 2 : authentification, ressource `/recipes`                                                            |
+| `apps/user`                            | le user service du TP 1, en gRPC                                                                                             |
+| `apps/recipe`                          | le recipe service du TP 2, en gRPC, avec l'adresse de NATS dans sa config                                                    |
+| `apps/enricher`                        | une app Nest connectée à NATS et à la file `llm`, avec `buildPrompt` et l'adresse gRPC du recipe service, sans aucun service |
+| `apps/job-runner`                      | une app Nest connectée à la file `llm`, avec un client LLM, sans aucun processor                                             |
+| `apps/fake-llm-api`                    | un faux fournisseur LLM, compatible OpenAI                                                                                   |
+| `packages/contracts`                   | les contrats gRPC, les événements (`events.ts`) et le job `llm` (`jobs.ts`)                                                  |
+| `packages/messaging`                   | publier et consommer des événements NATS JetStream                                                                           |
+| `packages/config`                      | la lecture des variables d'environnement, l'adresse de Redis                                                                 |
+| `packages/eslint`, `packages/tsconfig` | les configurations partagées : ESLint, TypeScript strict                                                                     |
 
 Les bases sont pré-remplies au premier lancement :
 
